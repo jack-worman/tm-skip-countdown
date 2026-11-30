@@ -1,5 +1,7 @@
 # Skip Countdown
 
+[![CI](https://github.com/jack-worman/tm-skip-countdown/actions/workflows/ci.yml/badge.svg)](https://github.com/jack-worman/tm-skip-countdown/actions/workflows/ci.yml)
+
 An [Openplanet](https://openplanet.dev) plugin for Trackmania (2020) that shortens or removes the 3-2-1 countdown before the car can drive, so restarts are quicker.
 
 ## How it works
@@ -17,9 +19,13 @@ It only works where the game mode runs on your own machine: the campaign, Track 
 
 ## Install
 
-1. Copy `info.toml` and `main.as` to `%USERPROFILE%\OpenplanetNext\Plugins\SkipCountdown\`.
+1. Download `SkipCountdown.op` from the [latest release](https://github.com/jack-worman/tm-skip-countdown/releases/latest) into `%USERPROFILE%\OpenplanetNext\Plugins\`. Or copy `info.toml` and `main.as` into `%USERPROFILE%\OpenplanetNext\Plugins\SkipCountdown\`.
 2. Openplanet loads unsigned plugins only in developer mode. In the Openplanet overlay, choose **Developer → Signature Mode → Developer**.
 3. Load the plugin from **Developer → Load plugin**, or restart the game.
+
+## Releasing
+
+Set `version` in `info.toml`, then push a matching tag, such as `v1.0.1`. CI type-checks the plugin and attaches `SkipCountdown.op` to a new GitHub release.
 
 ## License
 
