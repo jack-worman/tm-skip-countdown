@@ -1,10 +1,11 @@
 # Skip Countdown
 
-[![CI](https://github.com/jack-worman/tm-skip-countdown/actions/workflows/ci.yml/badge.svg)](https://github.com/jack-worman/tm-skip-countdown/actions/workflows/ci.yml)
+> [!WARNING]
+> **Archived: this plugin doesn't work.** Trackmania holds every spawn for 1.5 seconds itself. In tests in November 2026, the car's start landed about 1.5 s after the spawn whatever start time the plugin passed: the game's own, now, or 1.5 s and 3 s in the past. The mode's `SpawnDelayDuration` and `UnspawnAnimDuration` were already 0. A plugin can't shorten the countdown without patching the game's code.
 
-An [Openplanet](https://openplanet.dev) plugin for Trackmania (2020) that shortens or removes the 3-2-1 countdown before the car can drive, so restarts are quicker.
+An [Openplanet](https://openplanet.dev) plugin for Trackmania (2020) that tried to shorten or remove the 3-2-1 countdown before the car can drive, so restarts would be quicker.
 
-## How it works
+## How it was meant to work
 
 The game mode spawns the car with a start time 1.5 seconds in the future. The plugin intercepts that spawn and makes it again with the start time you set. The race timer still starts when the car can drive, so your times don't change, and ghosts stay in sync.
 
