@@ -8,14 +8,21 @@ An [Openplanet](https://openplanet.dev) plugin for Trackmania (2020) that shorte
 
 The game mode spawns the car with a start time 1.5 seconds in the future. The plugin intercepts that spawn and makes it again with the start time you set. The race timer still starts when the car can drive, so your times don't change, and ghosts stay in sync.
 
-It only works where the game mode runs on your own machine: the campaign, Track of the Day, club campaigns and local play. Online servers run their own game mode, so their countdown stays as it is.
+It only changes two game modes, both of which take race times from when the car can drive:
+
+- Campaign mode: the official campaign, Track of the Day and club campaigns.
+- Play map, for maps you play from **Local**.
+
+Other modes, such as stunt, Royal Time Attack and multiplayer modes, also time sessions, segments or rounds from the start they planned, so a shorter countdown would give you extra time or wrong times. The plugin leaves their countdown alone, including in games you host. Online servers run their own game mode, so their countdown stays as it is too.
+
+Both supported modes upload your records for maps on Nadeo's servers. Nobody has checked yet whether Nadeo's record validation accepts runs with a shortened countdown.
 
 ## Settings
 
 | Setting | Default | What it does |
 |---|---|---|
 | Countdown (ms) | 0 | How long the car waits at the start, from 0 to 1500 (the game's own value). |
-| Also in campaign mode | On | Campaign mode runs the official campaign, Track of the Day and club campaigns, which upload your records. Turn it off to keep the normal countdown there. |
+| Also in campaign mode | On | Campaign mode runs the official campaign, Track of the Day and club campaigns. Turn it off to keep the normal countdown there. |
 
 ## Install
 
