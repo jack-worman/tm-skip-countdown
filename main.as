@@ -1,0 +1,62 @@
+[Setting name="Countdown (ms)" min=0 max=1500 description="How long the car waits at the start before it can drive. The game waits 1500 ms; 0 removes the countdown."]
+int S_CountdownMs = 0;
+
+[Setting name="Also in campaign mode" description="The official campaign, Track of the Day and club campaigns run in campaign mode, which uploads your records."]
+bool S_InCampaign = true;
+
+bool g_Intercepting = false;
+bool g_Respawning = false;
+
+void Main() {
+    StartIntercept();
+}
+
+void OnEnabled() {
+    StartIntercept();
+}
+
+void OnDisabled() {
+    StopIntercept();
+}
+
+void OnDestroyed() {
+    StopIntercept();
+}
+
+void StartIntercept() {
+    if (g_Intercepting) return;
+    Dev::InterceptProc("CSmArenaRulesMode", "SpawnPlayer", OnSpawnPlayer);
+    g_Intercepting = true;
+}
+
+void StopIntercept() {
+    if (!g_Intercepting) return;
+    Dev::ResetInterceptProc("CSmArenaRulesMode", "SpawnPlayer", OnSpawnPlayer);
+    g_Intercepting = false;
+}
+
+/**
+ * Re-issues the game mode's SpawnPlayer(Player, ClanNum, Armor, PlayerSpawn, ActivationDate)
+ * with an earlier activation date. The stack holds the last argument at offset 0.
+ */
+bool OnSpawnPlayer(CMwStack &in stack, CMwNod@ nod) {
+    if (g_Respawning) return true;
+
+    auto mode = cast<CSmArenaRulesMode>(nod);
+    if (mode is null) return true;
+    if (!S_InCampaign && string(mode.ServerModeName).ToLower().Contains("tm_campaign")) return true;
+
+    int activationDate = stack.CurrentInt(0);
+    int shortenedDate = int(mode.Now) + S_CountdownMs;
+    // A negative date spawns the car without activating it, as during the map intro.
+    if (activationDate < 0 || activationDate <= shortenedDate) return true;
+
+    auto spawn = cast<CGameScriptMapSpawn>(stack.CurrentNod(1));
+    auto player = cast<CSmScriptPlayer>(stack.CurrentNod(4));
+    if (spawn is null || player is null) return true;
+
+    g_Respawning = true;
+    mode.SpawnPlayer(player, stack.CurrentInt(3), stack.CurrentInt(2), spawn, shortenedDate);
+    g_Respawning = false;
+    return false;
+}
